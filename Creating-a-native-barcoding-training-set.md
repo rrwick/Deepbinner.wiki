@@ -12,12 +12,12 @@
 
 For each of your read sets, you must:
 
-* [Basecall with Albacore](https://github.com/rrwick/Deepbinner/wiki/Creating-a-native-barcoding-training-set/_edit#basecall-with-albacore)
-* [Create training samples](https://github.com/rrwick/Deepbinner/wiki/Creating-a-native-barcoding-training-set/_edit#create-training-samples)
+* [Basecall with Albacore](https://github.com/rrwick/Deepbinner/wiki/Creating-a-native-barcoding-training-set#basecall-with-albacore)
+* [Create training samples](https://github.com/rrwick/Deepbinner/wiki/Creating-a-native-barcoding-training-set#create-training-samples)
 
 Then this step applies to all of your read sets together:
 
-* [Balance and finalise the data](https://github.com/rrwick/Deepbinner/wiki/Creating-a-native-barcoding-training-set/_edit#balance-and-finalise-the-data)
+* [Balance and finalise the data](https://github.com/rrwick/Deepbinner/wiki/Creating-a-native-barcoding-training-set#balance-and-finalise-the-data)
 
 
 
@@ -69,4 +69,28 @@ Note that the `--sequencing_summary` option is only used to inform Deepbinner ab
 ## Balance and finalise the data
 
 
+#### Balancing the barcoded training samples
 
+Having run the above steps for each of your barcoded sequencing runs, you can now use the `deepbinner balance` command to:
+* balance the number of training samples, so each barcode has the same amount.
+* add additional no-barcode samples made from various types of random noise.
+
+Assuming your unbalanced samples are in filenames that end with `_read_start_training_samples` and `_read_end_training_samples`, you can run these commands to balance them:
+```
+deepbinner balance *_read_start_training_samples > training_data_read_start
+deepbinner balance *_read_end_training_samples > training_data_read_end
+```
+
+Note that even for a barcoded sequencing run, `deepbinner prep` will have produced no-barcode training samples. These consist of real read signal, taken from parts of the read other than the where the barcode is.
+
+
+#### Adding additional non-barcoded training samples
+
+If you also have also prepared data from non-barcoded sequencing runs, you can now add those to your training sets. In addition to the two type of no-barcode training samples already present in your balanced training data (random noise and real signal from barcoded reads that excludes the barcode), this data can be important because it will include the adapter region of a read without a barcode. It can help Deepbinner to learn what a read looks like that never received a barcode.
+
+How many samples you add is up to you. For example, to add 10000 training samples you might use a command like this:
+```
+shuf non_barcoded_read_start_training_samples | head -n 10000 >> training_data_read_start
+```
+
+That's it! You should now have two files (`training_data_read_start` and `training_data_read_end`) that are ready to give to `deepbinner train`.
