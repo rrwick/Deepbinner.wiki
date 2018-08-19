@@ -1,5 +1,5 @@
 * [[Home]]
-* Training instructions
+* [[Training instructions]]
   * Creating a training set
     * [[Creating a native barcoding training set]]
     * [[Creating a training set from another kit]]
