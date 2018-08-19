@@ -1,4 +1,5 @@
 * [[Home]]
+* [[Combining start and end barcodes]]
 * [[Training instructions]]
   * Creating a training set
     * [[Creating a native barcoding training set]]
