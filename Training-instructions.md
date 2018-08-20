@@ -4,4 +4,18 @@ Some reasons you might want to train your own models:
 * You use a sequencing/barcoding kit other than the ones covered by Deepbinner's pre-trained models.
 * You have a very particular use case (e.g. only barcodes 1–4).
 
-One important prerequisite: [TensorFlow running on a GPU](https://www.tensorflow.org/install/install_linux#tensorflow_gpu_support)! While a GPU is a nice perk when classifying reads with Deepbinner, it is pretty much a necessity for training a Deepbinner model. While you _could_ train a model using a CPU, it would likely take _far_ too long to finish.
+
+
+### Requirements
+
+In addition to the normal [Deepbinner requirements](https://github.com/rrwick/Deepbinner#requirements), training also requires [TensorFlow running on a GPU](https://www.tensorflow.org/install/install_linux#tensorflow_gpu_support). While you technically _could_ train a model using a CPU, it would likely take far too long to finish.
+
+
+
+### Steps
+
+1. Generating a training set. This is the most involved part. Follow one of these instructions, as appropriate:
+    * [[Creating a native barcoding training set]]
+    * [[Creating a training set from another kit]]
+2. Optionally: [[Refining a training set]]
+3. [[Training the neural network]]
