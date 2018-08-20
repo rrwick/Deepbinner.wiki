@@ -8,6 +8,7 @@
   * [[deepbinner balance]]
   * [[deepbinner refine]]
   * [[deepbinner train]]
+* [[Using Deepbinner with Albacore]]
 * [[Combining start and end barcodes]]
 * [[Training instructions]]
   * Creating a training set
