@@ -1,4 +1,8 @@
 * [[Home]]
+* Command usage
+  * [[deepbinner classify]]
+  * [[deepbinner bin]]
+  * [[deepbinner realtime]]
 * [[Combining start and end barcodes]]
 * [[Training instructions]]
   * Creating a training set
