@@ -1,8 +1,13 @@
 * [[Home]]
 * Command usage
+  * [[deepbinner]]
   * [[deepbinner classify]]
   * [[deepbinner bin]]
   * [[deepbinner realtime]]
+  * [[deepbinner prep]]
+  * [[deepbinner balance]]
+  * [[deepbinner refine]]
+  * [[deepbinner train]]
 * [[Combining start and end barcodes]]
 * [[Training instructions]]
   * Creating a training set
