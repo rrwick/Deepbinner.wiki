@@ -1,7 +1,7 @@
 ```
-usage: deepbinner classify [-s START_MODEL] [-e END_MODEL] [--scan_size SCAN_SIZE]
-                           [--score_diff SCORE_DIFF] [--require_either]
-                           [--require_start] [--require_both]
+usage: deepbinner classify [--native] [--rapid] [-s START_MODEL] [-e END_MODEL]
+                           [--scan_size SCAN_SIZE] [--score_diff SCORE_DIFF]
+                           [--require_either] [--require_start] [--require_both]
                            [--batch_size BATCH_SIZE]
                            [--intra_op_parallelism_threads INTRA_OP_PARALLELISM_THREADS]
                            [--inter_op_parallelism_threads INTER_OP_PARALLELISM_THREADS]
@@ -15,6 +15,12 @@ Positional:
   input                     One of the following: a single fast5 file, a directory
                             of fast5 files (will be searched recursively) or a
                             tab-delimited file of training data
+
+Model presets:
+  --native                  Preset for EXP-NBD103 read start and end models
+                            (default: False)
+  --rapid                   Preset for SQK-RBK004 read start model (default:
+                            False)
 
 Models (at least one is required):
   -s START_MODEL, --start_model START_MODEL
@@ -37,8 +43,8 @@ Two model (read start and read end) behaviour:
   --require_start           Moderate approach: a start barcode is required to
                             classify a read but an end barcode is optional
                             (default behaviour)
-  --require_both            Strictest approach: both start and end barcodes must
-                            be present and agree to classify a read (default:
+  --require_both            Most stringent approach: both start and end barcodes
+                            must be present and agree to classify a read (default:
                             False)
 
 Performance:
