@@ -18,11 +18,9 @@ Positional:
 
 Model presets:
   --native                  Preset for EXP-NBD103 read start and end models
-                            (default: False)
-  --rapid                   Preset for SQK-RBK004 read start model (default:
-                            False)
+  --rapid                   Preset for SQK-RBK004 read start model
 
-Models (at least one is required):
+Models (at least one is required if not using a preset):
   -s START_MODEL, --start_model START_MODEL
                             Model trained on the starts of reads
   -e END_MODEL, --end_model END_MODEL
@@ -38,14 +36,12 @@ Barcoding:
 Two model (read start and read end) behaviour:
   --require_either          Most lenient approach: a barcode call on either the
                             start or end is sufficient to classify a read, as long
-                            as they do not disagree on the barcode (default:
-                            False)
+                            as they do not disagree on the barcode
   --require_start           Moderate approach: a start barcode is required to
                             classify a read but an end barcode is optional
                             (default behaviour)
   --require_both            Most stringent approach: both start and end barcodes
-                            must be present and agree to classify a read (default:
-                            False)
+                            must be present and agree to classify a read
 
 Performance:
   --batch_size BATCH_SIZE   Neural network batch size (default: 256)
