@@ -4,7 +4,7 @@ This Bash code outlines one way to do this – first demultiplexing fast5s with 
 
 ```bash
 # Run Deepbinner classification (possibly in real time during sequencing)
-deepbinner realtime --in_dir fast5s --out_dir demultiplexed_fast5s -s EXP-NBD103_read_starts -e EXP-NBD103_read_ends
+deepbinner realtime --in_dir fast5s --out_dir demultiplexed_fast5s --native
 
 mkdir demultiplexed_fastqs
 
