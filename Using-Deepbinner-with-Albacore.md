@@ -23,3 +23,6 @@ for b in $(ls demultiplexed_fast5s | sed 's/unclassified//' | sort); do  # skip 
     rm -r "$albacore_out"/workspace/*/*.fastq
 done
 ```
+
+For other scripts which use Deepbinner, including its use with Guppy, you might want to check out this repo:<br>
+https://github.com/rrwick/MinION-desktop
